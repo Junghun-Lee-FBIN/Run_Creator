@@ -1,10 +1,22 @@
 import sys
+<<<<<<< HEAD
 import urllib3
 __author__ = "junghun.lee"
 
 from config_loader import BASE_URL, AUTH, PROJECT_ID, api_get, api_post
 urllib3.disable_warnings()
 
+=======
+import requests
+import urllib3
+from dotenv import load_dotenv
+__author__ = "junghun.lee"
+load_dotenv()
+urllib3.disable_warnings()
+
+from config_loader import BASE_URL, AUTH, PROJECT_ID
+
+>>>>>>> 494fc3b111a406947e1d0b0155922c5b68c5d6ff
 # ── 색상 출력 ──────────────────────────────────────────────────────────────────
 class C:
     RESET   = "\033[0m"
@@ -18,6 +30,7 @@ class C:
 def color(text, *codes):
     return "".join(codes) + str(text) + C.RESET
 
+<<<<<<< HEAD
 # ── API 호출 — config_loader 공유 모듈 사용 (api_get, api_post) ──────────────
 
 # ── 데이터 조회 ────────────────────────────────────────────────────────────────
@@ -27,6 +40,25 @@ def get_milestones():
     except RuntimeError as e:
         print(color("  ❌ 마일스톤 조회 실패: " + str(e), C.RED))
         return []
+=======
+# ── API 호출 ───────────────────────────────────────────────────────────────────
+def api_get(endpoint):
+    url  = BASE_URL + "/index.php?/api/v2/" + endpoint
+    resp = requests.get(url, auth=AUTH, verify=False)
+    if resp.status_code != 200:
+        print(color("  [ERROR] " + endpoint + " -> " + str(resp.status_code), C.RED))
+        return {}
+    return resp.json()
+
+def api_post(endpoint, payload=None):
+    url  = BASE_URL + "/index.php?/api/v2/" + endpoint
+    resp = requests.post(url, auth=AUTH, json=payload or {}, verify=False)
+    return resp
+
+# ── 데이터 조회 ────────────────────────────────────────────────────────────────
+def get_milestones():
+    data   = api_get("get_milestones/" + str(PROJECT_ID))
+>>>>>>> 494fc3b111a406947e1d0b0155922c5b68c5d6ff
     all_ms = data.get("milestones", [])
     return [m for m in all_ms if not m.get("parent_id")]
 
@@ -34,11 +66,15 @@ def get_sub_milestones(milestone):
     return milestone.get("milestones") or []
 
 def get_plans_by_milestone(milestone_id):
+<<<<<<< HEAD
     try:
         data = api_get("get_plans/" + str(PROJECT_ID))
     except RuntimeError as e:
         print(color("  ❌ Plan 조회 실패: " + str(e), C.RED))
         return []
+=======
+    data      = api_get("get_plans/" + str(PROJECT_ID))
+>>>>>>> 494fc3b111a406947e1d0b0155922c5b68c5d6ff
     all_plans = data.get("plans", [])
     return [p for p in all_plans if p.get("milestone_id") == milestone_id]
 
