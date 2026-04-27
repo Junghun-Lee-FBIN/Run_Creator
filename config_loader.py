@@ -33,7 +33,6 @@ GROUP_FIELD_MAP = {
 }
 
 def api_get(endpoint):
-<<<<<<< HEAD
     """TestRail API GET 요청 래퍼.
 
     Args:
@@ -45,13 +44,10 @@ def api_get(endpoint):
     Raises:
         RuntimeError: HTTP 비-200 응답 수신 시
     """
-=======
->>>>>>> 494fc3b111a406947e1d0b0155922c5b68c5d6ff
     res = requests.get(
         f"{BASE_URL}/index.php?/api/v2/{endpoint}",
         auth=AUTH, verify=False
     )
-<<<<<<< HEAD
     if res.status_code != 200:
         raise RuntimeError(
             f"[API ERROR {res.status_code}] {endpoint}\n  → {res.text[:300]}"
@@ -77,10 +73,6 @@ def api_post(endpoint, payload=None):
         print(f"  ⚠️ [API POST 실패 {res.status_code}] {endpoint}\n     → {body}")
     return res
 
-=======
-    return res.json()
-
->>>>>>> 494fc3b111a406947e1d0b0155922c5b68c5d6ff
 def load_configurations():
     """Configuration 목록 + CONFIG_TC_FILTER 동적 생성"""
     raw         = api_get(f"get_configs/{PROJECT_ID}")
