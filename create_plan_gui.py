@@ -543,8 +543,18 @@ class StepPlan(tk.Frame):
             messagebox.showinfo("안내", "먼저 마일스톤을 선택해주세요.")
             return
         try:
-            data            = api_get(f"get_plans/{PROJECT_ID}&milestone_id={ms_id}&limit=50")
-            self._plan_list = data.get("plans", [])
+            # #4 · 페이지네이션 — Plan이 250개 초과해도 전체 조회
+            all_plans, offset = [], 0
+            while True:
+                data  = api_get(
+                    f"get_plans/{PROJECT_ID}&milestone_id={ms_id}&limit=250&offset={offset}"
+                )
+                page  = data.get("plans", [])
+                all_plans.extend(page)
+                if len(page) < 250:
+                    break
+                offset += 250
+            self._plan_list = all_plans
 
             # 기존 체크박스 전체 제거
             for w in self._plan_inner.winfo_children():

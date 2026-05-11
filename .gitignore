@@ -40,3 +40,7 @@ luac.out
 *.hex
 
 .env
+tc_updater/
+__pycache__/
+create_plan_gui.exe
+check_project.spec
