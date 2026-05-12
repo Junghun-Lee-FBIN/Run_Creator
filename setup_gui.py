@@ -195,9 +195,7 @@ class SetupApp(tk.Tk):
                     "--distpath", ".",
                     "--workpath", "build",
                     "--specpath", ".",
-                    "--hidden-import", "dotenv",
-                    "--hidden-import", "requests",
-                    "--hidden-import", "urllib3",
+                    *[arg for imp in HIDDEN_IMPORTS for arg in ("--hidden-import", imp)],
                     "--add-data", ADD_DATA,
                     script,
                 ]
@@ -207,7 +205,7 @@ class SetupApp(tk.Tk):
 
                 for path in [
                     os.path.join(base, "build"),
-                    os.path.join(base, script.replace(".py", ".spec")),
+                    os.path.join(base, os.path.splitext(script)[0] + ".spec"),
                 ]:
                     if os.path.isdir(path):
                         shutil.rmtree(path, ignore_errors=True)
@@ -219,7 +217,7 @@ class SetupApp(tk.Tk):
 
                 self.after(0, lambda: self._show_sub(False))
 
-                if not os.path.exists(exe_path):
+                if r.returncode != 0 or not os.path.exists(exe_path):
                     err = (r.stderr or r.stdout or "알 수 없는 오류")[-400:]
                     self.after(0, lambda n=name, e=err: self._fail(
                         f"{n} 빌드 실패:\n{e}"
